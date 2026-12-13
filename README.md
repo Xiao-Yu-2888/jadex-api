@@ -63,18 +63,19 @@ JadeX api 是 [Hermes Router](https://github.com/lioisme/hermes-router) 的**修
 
 | 平台 | 架构 | 文件 |
 |---|---|---|
-| Linux | x86_64 (amd64) | `jadex-api-linux-x86_64.tar.gz` |
-| Linux | aarch64 (arm64) | `jadex-api-linux-aarch64.tar.gz` |
-| Windows | x86_64 | `jadex-api-windows-x86_64.zip` |
-| macOS | Apple Silicon | `jadex-api-macos-aarch64.tar.gz` |
-| macOS | Intel | `jadex-api-macos-x86_64.tar.gz` |
-| 任意平台 | — | `jadex-api-<version>-source.tar.gz` + `SHA256SUMS` |
+| Linux | x86_64 (amd64) | `jadex-api-<tag>-linux-x86_64.tar.gz` |
+| Linux | aarch64 (arm64) | `jadex-api-<tag>-linux-aarch64.tar.gz` |
+| Windows | x86_64 | `jadex-api-<tag>-windows-x86_64.zip` |
+| 任意平台 | — | `jadex-api-<tag>-source.tar.gz` + `SHA256SUMS` |
+
+macOS 暂不提供预编译包(GitHub 托管的 macOS 运行器对本站账号长期排队),
+请按 [BUILD.zh-CN.md](BUILD.zh-CN.md) 从源码构建;Windows 上的 ARM64 同样走源码构建。
 
 运行(以 Linux arm64 为例):
 
 ```bash
 tar xzf jadex-api-linux-aarch64.tar.gz
-cd jadex-api-linux-aarch64
+cd jadex-api-v0.0.3-linux-aarch64
 ./jadex-api --port 2017 --db ./jadex.db   # 首个注册账号自动成为管理员
 ```
 
