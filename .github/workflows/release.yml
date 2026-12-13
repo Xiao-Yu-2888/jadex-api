@@ -28,6 +28,9 @@ jobs:
   build:
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
+    # macOS 运行器对新账号可能长期排队(免费额度需先在账号侧确认);
+    # 标成 best-effort:失败/排队不阻塞其余平台发布。
+    continue-on-error: ${{ startsWith(matrix.os, 'macos') }}
     strategy:
       fail-fast: false
       matrix:
@@ -104,6 +107,8 @@ jobs:
   release:
     name: Publish release
     needs: build
+    # 一个平台排队/失败不该让已经编译好的产物烂在 artifacts 里
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
