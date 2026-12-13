@@ -1,0 +1,138 @@
+# 发布流水线:每个 `v*` tag 在**对应平台原生编译**,产出可直接运行的二进制。
+#
+# 为什么不用交叉编译:本仓库依赖 `hermes-core` 同级目录与前端 dist 的编译期内嵌,
+# 交叉链一断(链接器/系统库/libc)产物就跑不起来;矩阵里每个条目都用自己的运行器
+# 原生编译,产物与 `docs/DEVELOPMENT.md` 的本地构建一致。
+#
+# 需要 `workflow` 权限的令牌才能推送本文件(GitHub 对 CI 定义单独设了作用域)。
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  BIN_NAME: hermes-router
+  ARTIFACT: jadex-api
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest,    target: x86_64-unknown-linux-gnu,  name: linux-x86_64,  archive: tar.gz }
+          - { os: ubuntu-24.04-arm, target: aarch64-unknown-linux-gnu, name: linux-aarch64, archive: tar.gz }
+          - { os: windows-latest,   target: x86_64-pc-windows-msvc,    name: windows-x86_64, archive: zip }
+          - { os: macos-14,         target: aarch64-apple-darwin,      name: macos-aarch64, archive: tar.gz }
+          - { os: macos-13,         target: x86_64-apple-darwin,       name: macos-x86_64,  archive: tar.gz }
+    steps:
+      - uses: actions/checkout@v4
+
+      # 同级依赖:版本对齐 .github/hermes-core-revision(宿主 Cargo.toml 用相对路径依赖)
+      - name: Checkout hermes-core (sibling)
+        shell: bash
+        run: |
+          rev="$(tr -d '\r\n' < .github/hermes-core-revision)"
+          git clone --no-checkout https://github.com/lioisme/hermes-core.git ../hermes-core
+          git -C ../hermes-core checkout --detach "$rev"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: webui/package-lock.json
+
+      # rust-embed 在 release 构建中把 dist 编译进二进制 ⇒ 必须先构建前端
+      - name: Build WebUI dist
+        working-directory: webui
+        run: |
+          npm ci
+          npm run build
+
+      # 工具链按仓库 rust-toolchain.toml 自动装;矩阵里每个条目都是**宿主原生**编译,
+      # 不需要 --target(交叉产物在自托管场景里跑不起来)
+      - name: Rust version
+        run: cargo --version && rustc --version
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.target }}
+
+      - name: cargo build --release
+        run: cargo build --release -p hermes-router-server
+
+      - name: Package (unix)
+        if: matrix.archive == 'tar.gz'
+        shell: bash
+        run: |
+          staging="$ARTIFACT-${GITHUB_REF_NAME}-${{ matrix.name }}"
+          mkdir -p "dist/$staging"
+          cp "target/release/$BIN_NAME" "dist/$staging/$ARTIFACT"
+          cp LICENSE NOTICE README.md "dist/$staging/"
+          tar -C dist -czf "dist/$staging.tar.gz" "$staging"
+
+      - name: Package (windows)
+        if: matrix.archive == 'zip'
+        shell: bash
+        run: |
+          staging="$ARTIFACT-${GITHUB_REF_NAME}-${{ matrix.name }}"
+          mkdir -p "dist/$staging"
+          cp "target/release/$BIN_NAME.exe" "dist/$staging/$ARTIFACT.exe"
+          cp LICENSE NOTICE README.md "dist/$staging/"
+          (cd dist && 7z a "$staging.zip" "$staging" > /dev/null)
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: |
+            dist/*.tar.gz
+            dist/*.zip
+          if-no-files-found: error
+
+  release:
+    name: Publish release
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Source archive
+        run: |
+          staging="$ARTIFACT-${GITHUB_REF_NAME}-source"
+          mkdir -p "dist/$staging"
+          git archive --format=tar HEAD | tar -x -C "dist/$staging"
+          cp .github/hermes-core-revision "dist/$staging/hermes-core-revision.txt"
+          tar -C dist -czf "dist/$staging.tar.gz" "$staging"
+
+      - name: Checksums
+        run: |
+          cd dist
+          find . -maxdepth 1 -type f \( -name '*.tar.gz' -o -name '*.zip' \) -printf '%P\n' \
+            | sort | xargs -r sha256sum > SHA256SUMS
+          cat SHA256SUMS
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: JadeX api ${{ github.ref_name }}
+          generate_release_notes: true
+          files: |
+            dist/*.tar.gz
+            dist/*.zip
+            dist/SHA256SUMS
