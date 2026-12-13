@@ -28,9 +28,6 @@ jobs:
   build:
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
-    # macOS 运行器对新账号可能长期排队(免费额度需先在账号侧确认);
-    # 标成 best-effort:失败/排队不阻塞其余平台发布。
-    continue-on-error: ${{ startsWith(matrix.os, 'macos') }}
     strategy:
       fail-fast: false
       matrix:
@@ -38,8 +35,9 @@ jobs:
           - { os: ubuntu-latest,    target: x86_64-unknown-linux-gnu,  name: linux-x86_64,  archive: tar.gz }
           - { os: ubuntu-24.04-arm, target: aarch64-unknown-linux-gnu, name: linux-aarch64, archive: tar.gz }
           - { os: windows-latest,   target: x86_64-pc-windows-msvc,    name: windows-x86_64, archive: zip }
-          - { os: macos-14,         target: aarch64-apple-darwin,      name: macos-aarch64, archive: tar.gz }
-          - { os: macos-13,         target: x86_64-apple-darwin,       name: macos-x86_64,  archive: tar.gz }
+          # macOS 不在矩阵里:GitHub 托管的 macOS 运行器对本账号长期排队(免费额度需先在
+          # 账号侧开通),而 `needs` 会一直等 → 整条发布链被一个平台拖死。
+          # macOS 用户请从源码构建(`BUILD.zh-CN.md`),或在仓库里自建自托管 runner 后加回。
     steps:
       - uses: actions/checkout@v4
 
