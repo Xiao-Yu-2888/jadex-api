@@ -1,0 +1,47 @@
+JadeX api — a modified version of Hermes Router
+Copyright (C) 2026 JadeX api contributors
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License as published by the Free
+Software Foundation, version 3 only (AGPL-3.0-only).
+
+────────────────────────────────────────────────────────────────────────────
+Modification notice (AGPL-3.0 §5)
+────────────────────────────────────────────────────────────────────────────
+
+This distribution is a MODIFIED version of Hermes Router. Modifications made
+in 2026-12 by the JadeX api maintainers, and published in the corresponding
+source, include:
+
+  * rebranding: site name, icon set, wording and copyright attribution;
+  * a rewritten public landing page (split layout, motion) and mobile layout;
+  * peak-hour pricing (global window/multiplier, per-model override);
+  * invite rebates (a configurable share of an invitee top-up to the inviter);
+  * fixes: registration verification mail, GitHub sign-in (PKCE compatibility,
+    username policy), client IP attribution behind trusted proxies.
+
+────────────────────────────────────────────────────────────────────────────
+Original work
+────────────────────────────────────────────────────────────────────────────
+
+Hermes Router
+Copyright (C) 2026 lioisme
+Licensed under AGPL-3.0-only.
+
+  https://github.com/lioisme/hermes-router
+  https://github.com/lioisme/hermes-core
+
+────────────────────────────────────────────────────────────────────────────
+Corresponding source code (AGPL-3.0 §13)
+────────────────────────────────────────────────────────────────────────────
+
+Because this program is offered to users over a network, those users are
+entitled to the corresponding source code:
+
+  https://github.com/Xiao-Yu-2888/jadex-api
+  https://github.com/lioisme/hermes-router   (upstream, unmodified)
+  https://github.com/lioisme/hermes-core     (upstream core library)
+
+JadeX api is not affiliated with, endorsed by, or sponsored by the authors of
+Hermes Router. Third-party brands and icons shown in the product belong to
+their respective owners and are used nominatively.
