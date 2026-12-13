@@ -21,3 +21,16 @@
 # 会把入库 blob 归一成 LF ⇒ 新检出上 `include_str!` 的 golden 与出站字节不再相等
 # (实测:HEAD 的 blob 545 B → 530 B,NEPTUNIUM_V1 D9 首提交即踩到)。故显式关掉归一化。
 rust/drivers/vendors/opencode/fixtures/* -text
+
+# ── GitHub 语言统计(linguist)───────────────────────────────────────────────
+# 语言条只反映实现语言的真实占比:文档、集群清单、模板与部署脚本不计入,
+# 否则会出现 Jinja / PLpgSQL / PowerShell 这类与代码量无关的条目。
+docs/**             linguist-documentation
+k8s/**              linguist-documentation
+*.j2                linguist-detectable=false
+*.sql               linguist-detectable=false
+deploy/**           linguist-detectable=false
+scripts/**/*.ps1    linguist-detectable=false
+magisk/**           linguist-detectable=false
+webui/e2e/**        linguist-detectable=false
+webui/src/assets/** linguist-vendored

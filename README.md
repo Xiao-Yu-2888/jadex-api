@@ -2,6 +2,16 @@
 
 **开源、自托管、OpenAI 兼容的多上游 AI 网关 —— 单个 Rust 二进制。**
 
+[![release](https://img.shields.io/github/v/release/Xiao-Yu-2888/jadex-api?style=flat&logo=github&logoColor=white&label=release&color=ff5a1f)](https://github.com/Xiao-Yu-2888/jadex-api/releases)
+[![license](https://img.shields.io/badge/license-AGPL--3.0--only-1f883d?style=flat&logo=gnu&logoColor=white)](LICENSE)
+[![docker](https://img.shields.io/badge/self--hosted-docker%20compose-2496ed?style=flat&logo=docker&logoColor=white)](docker-compose.yml)
+[![Rust](https://img.shields.io/badge/Rust-2024-e43717?style=flat&logo=rust&logoColor=white)](https://www.rust-lang.org)
+[![Vue](https://img.shields.io/badge/Vue-3-3178b6?style=flat&logo=vuedotjs&logoColor=white)](https://vuejs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178b6?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![upstream](https://img.shields.io/badge/upstream-Hermes%20Router-8b5cf6?style=flat&logo=git&logoColor=white)](https://github.com/lioisme/hermes-router)
+[![DeepSeek](https://img.shields.io/badge/DeepSeek-official-4d6bfe?style=flat&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai)
+[![stars](https://img.shields.io/github/stars/Xiao-Yu-2888/jadex-api?style=flat&logo=github&logoColor=white&label=stars&color=eab308)](https://github.com/Xiao-Yu-2888/jadex-api/stargazers)
+
 JadeX api 是 [Hermes Router](https://github.com/lioisme/hermes-router) 的**修改版**（fork），
 按 **AGPL-3.0-only** 授权发布。它在同一套「钱包计量 + 按用户密钥 + 路由策略 + 内嵌控制台」
 骨架上，重做了门户与移动端界面，并补上了中转站运营最常用的两块能力：**高峰时段定价**与**邀请返利**。
@@ -43,6 +53,30 @@ JadeX api 是 [Hermes Router](https://github.com/lioisme/hermes-router) 的**修
 | GitHub 登录失败（二） | 默认用户名策略 4–7 位纯英数，第三方用户名全候选被拒 → 500 | 新增候选名强制适配（截断/补位），默认区间放宽到 3–32 |
 | 日志里全是服务器 IP | `trusted_proxy_cidrs` 出厂为空集 ⇒ 反代场景下转发头一律被丢弃 | 出厂信任环回 + 全部私网段；新增 NAT 场景一次性告警 |
 | 充值后没有返利 | `wallet_transactions.kind` 的 CHECK 约束未包含 `rebate` | 基线约束补齐，返利入账不再回滚 |
+
+---
+
+## 下载
+
+预编译产物在 [Releases](https://github.com/Xiao-Yu-2888/jadex-api/releases) —— 每个 tag 由 CI
+在对应平台原生编译并附校验和,解压即可运行,无需自备 Rust 与 Node:
+
+| 平台 | 架构 | 文件 |
+|---|---|---|
+| Linux | x86_64 (amd64) | `jadex-api-linux-x86_64.tar.gz` |
+| Linux | aarch64 (arm64) | `jadex-api-linux-aarch64.tar.gz` |
+| Windows | x86_64 | `jadex-api-windows-x86_64.zip` |
+| macOS | Apple Silicon | `jadex-api-macos-aarch64.tar.gz` |
+| macOS | Intel | `jadex-api-macos-x86_64.tar.gz` |
+| 任意平台 | — | `jadex-api-<version>-source.tar.gz` + `SHA256SUMS` |
+
+运行(以 Linux arm64 为例):
+
+```bash
+tar xzf jadex-api-linux-aarch64.tar.gz
+cd jadex-api-linux-aarch64
+./jadex-api --port 2017 --db ./jadex.db   # 首个注册账号自动成为管理员
+```
 
 ---
 
@@ -135,12 +169,9 @@ CDN 回源（公网出口）或跨机反代需在设置页追加网段。`docker
 - **修改版必须以同一许可公开**，并在通过网络提供服务时，向用户提供对应源码（§13）；
 - 必须保留原作者的版权声明与许可声明，并显著标注所做的修改（§5）。
 
-对应源码：**本仓库**（<https://github.com/Xiao-Yu-2888/jadex-api> 发布时请替换为你自己的地址）
-以及上游仓库 <https://github.com/lioisme/hermes-router>。
+对应源码：**本仓库** <https://github.com/Xiao-Yu-2888/jadex-api>,以及上游仓库
+<https://github.com/lioisme/hermes-router>。
 页脚与站内「关于」页已按上述条款展示归属与源码入口。
-
-> 发布前请把 `webui/src/lib/project.ts` 中的 `PROJECT_REPO_URL` 换成你的实际仓库地址，
-> 并同步 `NOTICE` 里的占位链接 —— 否则 AGPL §13 的源码获取路径不成立。
 
 第三方品牌与图标归各自权利人所有，仅作指名称谓使用；本项目与任何第三方商标所有者无隶属或背书关系。
 
@@ -160,6 +191,22 @@ CDN 回源（公网出口）或跨机反代需在设置页追加网段。`docker
 
 ---
 
+## 共创邀请
+
+这个项目站在上游与社区的成果之上继续演进,**欢迎一起共创**:
+
+| 伙伴 | 关系 | 入口 |
+|---|---|---|
+| [Hermes Router](https://github.com/lioisme/hermes-router) | 上游原始作品(AGPL-3.0-only),本项目的授权来源 | [@lioisme](https://github.com/lioisme) |
+| [DeepSeek](https://github.com/deepseek-ai) | 模型与协议侧的长期支持方,网关内置其推理接入 | [@deepseek-ai](https://github.com/deepseek-ai) |
+
+参与方式:提 [Issue](https://github.com/Xiao-Yu-2888/jadex-api/issues) 报问题、开 Pull Request 提补丁、
+或在 Discussions 里讨论路线。真金白银的贡献都记得你在提交信息里署名。
+
+---
+
 ## 致谢
 
-上游作者 [lioisme](https://github.com/lioisme) 与 Hermes Router 的所有贡献者。
+- 上游作者 [lioisme](https://github.com/lioisme) 与 [Hermes Router](https://github.com/lioisme/hermes-router) 的所有贡献者 —— 本项目的全部架构与网关内核来自他们;
+- [DeepSeek](https://github.com/deepseek-ai) 在模型与协议侧的长期公开工作;
+- 站内「关于」页列出的每一件开源依赖(morphicons / lucide / lobe-icons / reka-ui / shadcn-vue / Unovis / Vue 生态 / Rust 生态)。

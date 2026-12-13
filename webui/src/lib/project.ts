@@ -25,6 +25,14 @@ export const UPSTREAM_REPO_URL = 'https://github.com/lioisme/hermes-router'
 /** 许可(AGPL-3.0-only;根 `Cargo.toml`、`LICENSE`、`NOTICE` 三处一致)。 */
 export const PROJECT_LICENSE = 'AGPL-3.0-only'
 
+/** 本版维护者(署名链接由仓库 URL 派生,不写第二份主机名)。 */
+export const PROJECT_AUTHOR = 'Xiao-Yu-2888'
+export const PROJECT_AUTHOR_URL = `${new URL(PROJECT_REPO_URL).origin}/${PROJECT_AUTHOR}`
+
+/** 共创伙伴署名(README「共创邀请」与关于页同源引用)。 */
+export const PARTNER_DEEPSEEK_NAME = 'DeepSeek'
+export const PARTNER_DEEPSEEK_URL = 'https://github.com/deepseek-ai'
+
 /**
  * Version injected at build time. The fallback is explicit: `'dev'` never
  * pretends to be a release version.
