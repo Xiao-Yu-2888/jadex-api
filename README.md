@@ -111,8 +111,8 @@ macOS 与 Windows ARM64 暂不提供预编译包(GitHub 托管的 macOS 运行�
 请按 [BUILD.zh-CN.md](BUILD.zh-CN.md) 从源码构建。
 
 ```bash
-tar xzf jadex-api-v0.0.3-linux-aarch64.tar.gz
-cd jadex-api-v0.0.3-linux-aarch64
+tar xzf jadex-api-v0.0.1-linux-aarch64.tar.gz
+cd jadex-api-v0.0.1-linux-aarch64
 ./jadex-api --port 2017 --db ./jadex.db   # 首个注册账号自动成为管理员
 ```
 
