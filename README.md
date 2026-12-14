@@ -1,16 +1,27 @@
+<div align="center">
+
+<img src="icon.svg" alt="JadeX api" width="96" />
+
 # JadeX api
 
 **开源、自托管、OpenAI 兼容的多上游 AI 网关 —— 单个 Rust 二进制。**
 
-[![release](https://img.shields.io/github/v/release/Xiao-Yu-2888/jadex-api?style=flat&logo=github&logoColor=white&label=release&color=ff5a1f)](https://github.com/Xiao-Yu-2888/jadex-api/releases)
-[![license](https://img.shields.io/badge/license-AGPL--3.0--only-1f883d?style=flat&logo=gnu&logoColor=white)](LICENSE)
-[![docker](https://img.shields.io/badge/self--hosted-docker%20compose-2496ed?style=flat&logo=docker&logoColor=white)](docker-compose.yml)
+[![GitHub](https://img.shields.io/badge/GitHub-Xiao--Yu--2888%2Fjadex--api-181717?style=flat&logo=github&logoColor=white)](https://github.com/Xiao-Yu-2888/jadex-api)
+[![Release](https://img.shields.io/github/v/release/Xiao-Yu-2888/jadex-api?style=flat&logo=git&label=release&color=ff5a1f)](https://github.com/Xiao-Yu-2888/jadex-api/releases)
+[![License](https://img.shields.io/badge/license-AGPL--3.0--only-1f883d?style=flat&logo=gnu&logoColor=white)](LICENSE)
+[![Self-hosted](https://img.shields.io/badge/self--hosted-docker%20compose-2496ed?style=flat&logo=docker&logoColor=white)](docker-compose.yml)
+
 [![Rust](https://img.shields.io/badge/Rust-2024-e43717?style=flat&logo=rust&logoColor=white)](https://www.rust-lang.org)
 [![Vue](https://img.shields.io/badge/Vue-3-3178b6?style=flat&logo=vuedotjs&logoColor=white)](https://vuejs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178b6?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![upstream](https://img.shields.io/badge/upstream-Hermes%20Router-8b5cf6?style=flat&logo=git&logoColor=white)](https://github.com/lioisme/hermes-router)
+[![Upstream](https://img.shields.io/badge/upstream-Hermes%20Router-8b5cf6?style=flat&logo=git&logoColor=white)](https://github.com/lioisme/hermes-router)
 [![DeepSeek](https://img.shields.io/badge/DeepSeek-official-4d6bfe?style=flat&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai)
-[![stars](https://img.shields.io/github/stars/Xiao-Yu-2888/jadex-api?style=flat&logo=github&logoColor=white&label=stars&color=eab308)](https://github.com/Xiao-Yu-2888/jadex-api/stargazers)
+
+[![Stars](https://img.shields.io/github/stars/Xiao-Yu-2888/jadex-api?style=flat&logo=github&logoColor=white&label=stars&color=eab308)](https://github.com/Xiao-Yu-2888/jadex-api/stargazers)
+[![Issues](https://img.shields.io/github/issues/Xiao-Yu-2888/jadex-api?style=flat&logo=github&logoColor=white&label=issues&color=ff5a1f)](https://github.com/Xiao-Yu-2888/jadex-api/issues)
+[![Last commit](https://img.shields.io/github/last-commit/Xiao-Yu-2888/jadex-api?style=flat&label=last%20commit&color=4c6ef5)](https://github.com/Xiao-Yu-2888/jadex-api/commits/main)
+
+</div>
 
 JadeX api 是 [Hermes Router](https://github.com/lioisme/hermes-router) 的**修改版**（fork），
 按 **AGPL-3.0-only** 授权发布。它在同一套「钱包计量 + 按用户密钥 + 路由策略 + 内嵌控制台」
@@ -18,6 +29,34 @@ JadeX api 是 [Hermes Router](https://github.com/lioisme/hermes-router) 的**修
 
 > **与上游的关系**：本项目是修改版，与上游作者无隶属关系，亦未获其背书。
 > 上游版权归其作者所有；完整许可文本见 [LICENSE](LICENSE)，修改说明见 [NOTICE](NOTICE)。
+
+---
+
+## 界面预览
+
+| 门户首页 | 关于页 |
+|---|---|
+| ![门户首页](docs/assets/landing.png) | ![关于页](docs/assets/about.png) |
+
+| 平台模型 | 高峰时段定价 |
+|---|---|
+| ![平台模型](docs/assets/models.png) | ![高峰时段定价](docs/assets/peak-pricing.png) |
+
+| 我的邀请（含已返利） | 移动端首页 |
+|---|---|
+| ![我的邀请](docs/assets/invite-rebate.png) | ![移动端首页](docs/assets/mobile-landing.png) |
+
+---
+
+## 为什么用 JadeX api
+
+- **一个入口，四套方言** —— OpenAI Chat Completions / OpenAI Responses / Anthropic Messages / Gemini
+  共用同一套驱动与计费链，未知参数（推理控制、`top_k`、厂商私有字段）逐字透传。
+- **把钱算清楚** —— 每次推理都过同一个 invoker：校验余额 → 路由 → 调用 → 计量 → 记账，绕不过去；
+  钱包、充值、兑换码、冻结与账单一体，生产与消费两侧可对账。
+- **中转站的两件刚需** —— 高峰时段按倍率加价（窗口可跨零点、可按模型覆盖或退出），
+  被邀请人充值按比例返给邀请人，邀请页直接看累计已返。
+- **单二进制自托管** —— Rust + rustls + 内嵌 SQLite，控制台编译期内嵌；一个进程、一个库、一个数据卷。
 
 ---
 
@@ -42,7 +81,7 @@ JadeX api 是 [Hermes Router](https://github.com/lioisme/hermes-router) 的**修
 | **邀请返利** | 被邀请人充值入账时，按管理员设定的比例（基点，`10000` = 100%）**同事务**返给邀请人；钱包流水独立 `rebate` 类目，失败整单回滚 |
 | **全新门户首页** | 左右分栏 Hero + 终端面板（逐行浮现）、协议跑马灯、交替式能力块、控制台风格接入面板；全 CSS 动效，`prefers-reduced-motion` 全关停 |
 | **移动端适配** | 首页、设置页页签、接入地址等窄屏重排；长路径允许折行而非截断 |
-| **关于页** | 开源发行版声明 + 上游归属 + AGPL §13 源码获取入口 |
+| **关于页** | 富版式项目级关于页：徽标、能力概览、技术栈、AGPL §5 修改清单、开源致谢、共创邀请、源码入口 |
 
 ### 本次修改修复
 
@@ -59,7 +98,7 @@ JadeX api 是 [Hermes Router](https://github.com/lioisme/hermes-router) 的**修
 ## 下载
 
 预编译产物在 [Releases](https://github.com/Xiao-Yu-2888/jadex-api/releases) —— 每个 tag 由 CI
-在对应平台原生编译并附校验和,解压即可运行,无需自备 Rust 与 Node:
+在对应平台**原生编译**并附校验和，解压即可运行，无需自备 Rust 与 Node：
 
 | 平台 | 架构 | 文件 |
 |---|---|---|
@@ -68,13 +107,11 @@ JadeX api 是 [Hermes Router](https://github.com/lioisme/hermes-router) 的**修
 | Windows | x86_64 | `jadex-api-<tag>-windows-x86_64.zip` |
 | 任意平台 | — | `jadex-api-<tag>-source.tar.gz` + `SHA256SUMS` |
 
-macOS 暂不提供预编译包(GitHub 托管的 macOS 运行器对本站账号长期排队),
-请按 [BUILD.zh-CN.md](BUILD.zh-CN.md) 从源码构建;Windows 上的 ARM64 同样走源码构建。
-
-运行(以 Linux arm64 为例):
+macOS 与 Windows ARM64 暂不提供预编译包(GitHub 托管的 macOS 运行器对本站账号长期排队)，
+请按 [BUILD.zh-CN.md](BUILD.zh-CN.md) 从源码构建。
 
 ```bash
-tar xzf jadex-api-linux-aarch64.tar.gz
+tar xzf jadex-api-v0.0.3-linux-aarch64.tar.gz
 cd jadex-api-v0.0.3-linux-aarch64
 ./jadex-api --port 2017 --db ./jadex.db   # 首个注册账号自动成为管理员
 ```
@@ -102,7 +139,7 @@ docker run -d --name jadex-api \
 本项目依赖同级的 [`hermes-core`](https://github.com/lioisme/hermes-core)（Cargo 相对路径依赖）：
 
 ```bash
-git clone <this-repo> jadex-api
+git clone https://github.com/Xiao-Yu-2888/jadex-api.git jadex-api
 git clone https://github.com/lioisme/hermes-core.git hermes-core
 git -C hermes-core checkout --detach "$(tr -d '\r\n' < jadex-api/.github/hermes-core-revision)"
 cd jadex-api/webui && npm ci && npm run build && cd ..
@@ -161,20 +198,17 @@ CDN 回源（公网出口）或跨机反代需在设置页追加网段。`docker
 
 ---
 
-## 许可与合规
+## 共创邀请
 
-本项目按 **[AGPL-3.0-only](LICENSE)** 发布，是 [Hermes Router](https://github.com/lioisme/hermes-router)
-的修改版。这意味着：
+这个项目站在上游与社区的成果之上继续演进，**欢迎一起共创**：
 
-- 你可以运行、研究、修改、再分发本项目；
-- **修改版必须以同一许可公开**，并在通过网络提供服务时，向用户提供对应源码（§13）；
-- 必须保留原作者的版权声明与许可声明，并显著标注所做的修改（§5）。
+| 伙伴 | 关系 | 入口 |
+|---|---|---|
+| [Hermes Router](https://github.com/lioisme/hermes-router) | 上游原始作品（AGPL-3.0-only），本项目的授权来源 | [@lioisme](https://github.com/lioisme) |
+| [DeepSeek](https://github.com/deepseek-ai) | 模型与协议侧的长期支持方，网关内置其推理接入 | [@deepseek-ai](https://github.com/deepseek-ai) |
 
-对应源码：**本仓库** <https://github.com/Xiao-Yu-2888/jadex-api>,以及上游仓库
-<https://github.com/lioisme/hermes-router>。
-页脚与站内「关于」页已按上述条款展示归属与源码入口。
-
-第三方品牌与图标归各自权利人所有，仅作指名称谓使用；本项目与任何第三方商标所有者无隶属或背书关系。
+参与方式：提 [Issue](https://github.com/Xiao-Yu-2888/jadex-api/issues) 报问题、开 Pull Request 提补丁、
+或在 [Discussions](https://github.com/Xiao-Yu-2888/jadex-api/discussions) 里讨论路线。
 
 ---
 
@@ -187,27 +221,32 @@ CDN 回源（公网出口）或跨机反代需在设置页追加网段。`docker
 | 配置 | [docs/CONFIGURATION.md](docs/CONFIGURATION.md) |
 | 路由 | [docs/ROUTING.md](docs/ROUTING.md) |
 | 计费（含高峰定价） | [docs/BILLING.md](docs/BILLING.md) |
+| 奖励与邀请 | [docs/REWARDS.md](docs/REWARDS.md) |
 | 部署与运维（含真实 IP） | [docs/OPERATIONS.md](docs/OPERATIONS.md) |
 | 构建与测试 | [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) |
+| 构建与部署（中文） | [BUILD.zh-CN.md](BUILD.zh-CN.md) |
 
 ---
 
-## 共创邀请
+## 许可与合规
 
-这个项目站在上游与社区的成果之上继续演进,**欢迎一起共创**:
+本项目按 **[AGPL-3.0-only](LICENSE)** 发布，是 [Hermes Router](https://github.com/lioisme/hermes-router)
+的修改版。这意味着：
 
-| 伙伴 | 关系 | 入口 |
-|---|---|---|
-| [Hermes Router](https://github.com/lioisme/hermes-router) | 上游原始作品(AGPL-3.0-only),本项目的授权来源 | [@lioisme](https://github.com/lioisme) |
-| [DeepSeek](https://github.com/deepseek-ai) | 模型与协议侧的长期支持方,网关内置其推理接入 | [@deepseek-ai](https://github.com/deepseek-ai) |
+- 你可以运行、研究、修改、再分发本项目；
+- **修改版必须以同一许可公开**，并在通过网络提供服务时，向用户提供对应源码（§13）；
+- 必须保留原作者的版权声明与许可声明，并显著标注所做的修改（§5）。
 
-参与方式:提 [Issue](https://github.com/Xiao-Yu-2888/jadex-api/issues) 报问题、开 Pull Request 提补丁、
-或在 Discussions 里讨论路线。真金白银的贡献都记得你在提交信息里署名。
+对应源码：**本仓库** <https://github.com/Xiao-Yu-2888/jadex-api>，以及上游仓库
+<https://github.com/lioisme/hermes-router>。
+页脚与站内「关于」页已按上述条款展示归属与源码入口。
+
+第三方品牌与图标归各自权利人所有，仅作指名称谓使用；本项目与任何第三方商标所有者无隶属或背书关系。
 
 ---
 
 ## 致谢
 
-- 上游作者 [lioisme](https://github.com/lioisme) 与 [Hermes Router](https://github.com/lioisme/hermes-router) 的所有贡献者 —— 本项目的全部架构与网关内核来自他们;
-- [DeepSeek](https://github.com/deepseek-ai) 在模型与协议侧的长期公开工作;
-- 站内「关于」页列出的每一件开源依赖(morphicons / lucide / lobe-icons / reka-ui / shadcn-vue / Unovis / Vue 生态 / Rust 生态)。
+- 上游作者 [lioisme](https://github.com/lioisme) 与 [Hermes Router](https://github.com/lioisme/hermes-router) 的所有贡献者 —— 本项目的全部架构与网关内核来自他们
+- [DeepSeek](https://github.com/deepseek-ai) 在模型与协议侧的长期公开工作
+- 站内「关于」页列出的每一件开源依赖（morphicons / lucide / lobe-icons / reka-ui / shadcn-vue / Unovis / Vue 生态 / Rust 生态）
